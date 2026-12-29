@@ -1,0 +1,50 @@
+{
+  "name": "next-weather-bunny",
+  "productName": "Next Weather",
+  "version": "1.0.0",
+  "description": "A little bunny that tells you the next weather change",
+  "author": "Jueun",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "electron test/smoke.js",
+    "mac": "electron-builder --mac dmg --universal",
+    "win": "electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "nl.jueun.nextweather",
+    "files": [
+      "src/**/*"
+    ],
+    "electronLanguages": [
+      "en",
+      "en-US",
+      "ko",
+      "nl"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "mac": {
+      "icon": "build/icon.icns",
+      "category": "public.app-category.weather",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "artifactName": "Next-Weather-Mac.${ext}"
+    },
+    "win": {
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Next-Weather-Windows-Setup.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "private": true
+}
