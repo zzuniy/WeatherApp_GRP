@@ -9,7 +9,8 @@
     "start": "electron .",
     "test": "electron test/smoke.js",
     "mac": "electron-builder --mac dmg --universal",
-    "win": "electron-builder --win nsis --x64"
+    "win": "electron-builder --win nsis --x64",
+    "site": "node build/site.js"
   },
   "build": {
     "appId": "nl.jueun.nextweather",
