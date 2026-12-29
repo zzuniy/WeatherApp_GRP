@@ -28,6 +28,24 @@ jobs:
         continue-on-error: true
         env: { SHOTS: live }
       - run: npx electron-builder ${{ matrix.args }} --publish never
+      - name: Open the finished Mac app
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil attach dist/Next-Weather-Mac.dmg -mountpoint /tmp/nw -nobrowse
+          cp -R "/tmp/nw/Next Weather.app" /Applications/
+          codesign --verify --deep --strict -v "/Applications/Next Weather.app"
+          lipo -archs "/Applications/Next Weather.app/Contents/MacOS/Next Weather"
+          open "/Applications/Next Weather.app"; sleep 10
+          pgrep -fl "Next Weather.app/Contents/MacOS/Next Weather"
+      - name: Install and open the finished Windows app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Start-Process -Wait dist/Next-Weather-Windows-Setup.exe -ArgumentList /S
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter "Next Weather.exe" | Select-Object -First 1
+          if (-not $exe) { throw "not installed" }
+          Start-Process $exe.FullName; Start-Sleep 10
+          Get-Process "Next Weather" -ErrorAction Stop | Format-Table Name, Path
       - uses: actions/upload-artifact@v4
         if: always()
         with:
